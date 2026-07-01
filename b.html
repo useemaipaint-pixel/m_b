@@ -1,0 +1,85 @@
+function populateDeptDropdown() {
+    const select = document.getElementById('department');
+    select.innerHTML = '';
+    departmentList.forEach(dept => {
+        select.innerHTML += `<option value="${dept}">${dept}</option>`;
+    });
+}
+function populateDeptDropdown() {
+    const select = document.getElementById("department");
+
+    if (!select) return;
+
+    select.innerHTML = '<option value="">Select Department</option>';
+
+    departmentList.forEach(dept => {
+        const option = document.createElement("option");
+        option.value = dept;
+        option.textContent = dept;
+        select.appendChild(option);
+    });
+}
+linear-gradient(-45deg,#0f172a,#1e3a8a,#2563eb,#0ea5e9)
+select.classList.add("department-dropdown");
+<select id="department" class="department-dropdown">
+        </select>
+
+
+
+        const departmentList = [
+    "Computer science", "I.T information technology", "S.L.T science laboratory technology",
+    "Civil law", "Shari'a and civil law", "Inter science", "Hausa", "Mass com",
+    "Business administration", "Social studies", "Public administration",
+    "Math and statistics", "Islamic studies", "Arabic", "Computer engineering", "Pharmacy"
+];
+
+// Cika select list din lokacin da shafi ya tashi
+
+function populateDeptDropdown() {
+    console.log("Function is running");
+
+    const select = document.getElementById("department");
+    console.log(select);
+
+    select.innerHTML = "";
+
+    departmentList.forEach(dept => {
+        select.innerHTML += `<option value="${dept}">${dept}</option>`;
+    });
+
+    console.log(select.innerHTML);
+}
+
+// Live Search function
+function filterDepts() {
+    const search = document.getElementById('deptSearch').value.toLowerCase();
+    const select = document.getElementById('department');
+    select.style.display = "block";
+
+    const options = select.getElementsByTagName('option');
+    
+    for (let i = 0; i < options.length; i++) {
+        const txt = options[i].text.toLowerCase();
+        options[i].style.display = txt.includes(search) ? "" : "none";
+    }
+}
+
+// Ƙara wannan a cikin script.js
+const department = document.getElementById("department");
+
+if (department) {
+    department.addEventListener("change", function () {
+        const selectedDept = this.value;
+
+        const deptSearch = document.getElementById("deptSearch");
+
+        if (deptSearch) {
+            deptSearch.value = selectedDept;
+        }
+
+        this.style.display = "none";
+    });
+}
+document.addEventListener("DOMContentLoaded", function () {
+    populateDeptDropdown();
+});
